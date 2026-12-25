@@ -1,0 +1,67 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Format: 1.8
+Date: Fri, 25 Dec 2026 08:58:31 -0500
+Binary: chroot-rescue-mx
+Source: chroot-rescue
+Architecture: all source
+Version: 0.2.6+7
+Distribution: mx
+Urgency: medium
+Maintainer: anticapitalista <anticapitalista@riseup.net>
+Changed-By: fehlix <fehlix@mxlinux.org>
+Description: 
+ chroot-rescue-mx - Chroot into a Linux file system to perform repairs or to poke aro
+Changes:
+ chroot-rescue (0.2.6+7) mx; urgency=medium
+ .
+   * Fix partitions left mounted after the terminal window was closed:
+     runs in its own mount namespace with its mount folder under /run
+     (was /tmp), stops leftover processes in the chroot and unmounts
+     everything, also when busy.
+   * Fix entering an old btrfs snapshot (openSUSE, Timeshift): only the
+     subvolume the system boots from is used, others are refused with a
+     message. Its other btrfs subvolumes from fstab (/home ...) are mounted.
+   * Fix MX "@btrfs" installs not found when mounted by the file manager.
+   * Fix /etc of the system hidden in the chroot when it has no
+     /etc/resolv.conf (Fedora).
+   * Fix systems mounted at a path with spaces (e.g. /media/user/My Disk):
+     now listed and fully unmounted.
+   * Fix the host's /proc/sys/fs/binfmt_misc being unmounted on exit.
+   * Fix escape text shown at the chroot prompt of Fedora (systemd 257+).
+   * Show the program versions under the start title.
+   * Add a log in /var/log/chroot-rescue/, rotated by logrotate.
+   * Packaging: builds on bookworm and trixie (debhelper-compat 13).
+Checksums-Sha1: 
+ b281d908ade166da879b2b7c24134c0e8c646cc4 1511 chroot-rescue_0.2.6+7.dsc
+ 21dcc9524f83369b93711a759c242f27fcc2c1ab 57996 chroot-rescue_0.2.6+7.tar.xz
+ 1396210194717d2362877f9bbdd263003d7b4727 49596 chroot-rescue-mx_0.2.6+7_all.deb
+ 6d9e23efe2c0330131dc00a7e0e08b48fcc693be 5722 chroot-rescue_0.2.6+7_amd64.buildinfo
+Checksums-Sha256: 
+ ff0754273f6c6dbbbffbf0ce28118f5ac9f7f738c8262a363734ffaff89e189c 1511 chroot-rescue_0.2.6+7.dsc
+ 34f1ff692f4544e858d260fd83de238934a22d6286ff2e11dde3ff9e60d51d56 57996 chroot-rescue_0.2.6+7.tar.xz
+ afa30d0e1240005bbc54aadf069c5670cd5b177bf36803c87d5665b5a523cbc3 49596 chroot-rescue-mx_0.2.6+7_all.deb
+ 90cfeb424f868a43d51113d59ec5f23ea74acae1df4aaa7b10c17eca9da34930 5722 chroot-rescue_0.2.6+7_amd64.buildinfo
+Files: 
+ 09410d840514b047af953d41f8034e67 1511 system optional chroot-rescue_0.2.6+7.dsc
+ a772d74cb59c9ed34ba454fda684347e 57996 system optional chroot-rescue_0.2.6+7.tar.xz
+ 3ea2d8d7aa33bfb7765db97032f0ce31 49596 system optional chroot-rescue-mx_0.2.6+7_all.deb
+ a2d343d67e57e5d9e5c392e897041b22 5722 system optional chroot-rescue_0.2.6+7_amd64.buildinfo
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEgRnC8/wKXRM2S0xLL1ePG6ydm+kFAmsunKIACgkQL1ePG6yd
+m+k19xAAgr1IPoXR+tTKyp9EXhFvg0gkqtcGK1tsIv7wXCHVOMOCoL7SFP/KleIc
+TrzzFX+juc73bVrClx1GeRKF2yR2irnZbsa5N8sLCbQ0pr0PR1A+rNHy9GyPEjIT
+MCrysYtcgApGhYUfOtk3mCxcmId5UX3+9cp5VbCME8hN1b8xWYMJOQ5Bq8ApbPVs
+PIhI+N3us7Y0M4TBxQvCQArZudXKsMa/YDCjtkCtl23UbUpw2XoJK65X4sRMIbz0
+0BpNdrhpzzM89zHyAovGtsQL7H33PI46If/Yja00I0A9I4xRR4hw1ERtocXWy0w3
+fR2uZUQN5qbHUwxsFNjCm/CWLMorin4VDD1J6UTPeVwMpaZ0p4x9t/N07JycUHP0
+DS0UNHXwvc2beywVa8rLQJTEVgE7otk4ozHyw2T5NqPVl+VM8Y63D+CNjiqL4g2c
+G5W0yG7ECHK16nhF1K6Svv9XBgXuBQ9b3k22MOjhht9w+1TvdIj2jLFsgKjZEcnB
+Ln53yxv1We2BuKWr85rW/WuYVe3J9m2+nJ8yK3KVSC0h1n5jvaTuZgKs4u4G0YT9
+eZ5Rfz3LnKYhEwkn4Cxzc25rjD8+/MnMEFs+WOuNywXx4B+kFxsX9sHyvNZ0nws9
+JrJk+UXZaoy+MUqDLhGUlC8M3sAvUCMLfLZoOqW0B7ZAgP5EyQ0=
+=TXVo
+-----END PGP SIGNATURE-----
